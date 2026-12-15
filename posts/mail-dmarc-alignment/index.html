@@ -302,6 +302,7 @@
 <h3 id="3-smtp-同步拒绝与回散射防护">3. SMTP 同步拒绝与回散射防护</h3>
 <p>对于未通过 DMARC 且策略为 <code>reject</code> 的邮件，RFC 7489 第 6.3 与 10.3 节强调：<strong>拒绝操作应当（SHOULD）在 SMTP 事务期间同步完成</strong>（例如直接返回 550 5.7.1 永久拒绝错误码）。</p>
 <p>若接收端先在会话中接受信件，随后在投递阶段再异步生成投递状态通知（Delivery Status Notification，DSN），一旦信封中的反向路径地址被攻击者伪造，退信将投向无辜第三方，形成垃圾退信反弹（即回散射，Backscatter）。若接收端采用静默丢弃（Silent Discard，返回 250 伪造成功后丢弃），虽然阻断了回散射，但会给发件方的合法调试排查带来困难。</p>
+<p>在上线或调整 <code>_dmarc</code> 记录前，可借助配套的 <a href="https://mailtools.saromchars.tech/zh/dmarc-checker/">DMARC 检查与生成器</a> 校验 <code>p</code>、<code>sp</code>、<code>rua</code>、<code>pct</code> 及 <code>adkim</code>/<code>aspf</code> 等标签配置是否合规。</p>
 <hr>
 <h2 id="参考文献">参考文献</h2>
 <ul>

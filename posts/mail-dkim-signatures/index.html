@@ -364,6 +364,7 @@
 <li><strong>验签通过的真实含义</strong>：验签通过仅表示所选头部和正文受保护部分在指定规范化规则下与签名时一致，以及声称的签名域名 <code>d=</code> 确实对该邮件主张了组织责任。它并不代表报文在逐字节层面完全未变（规范化允许的空白、折行等微小变动仍可通过）。</li>
 <li><strong>内容与作者可信度</strong>：DKIM 并不证明发件人邮箱真实可信，不能阻止发信域自身发送钓鱼或垃圾邮件，也无法单独保证 <code>From:</code> 作者身份未被伪造（在后续架构中，需进一步结合发件人策略框架（Sender Policy Framework，SPF）与基于域的消息身份认证、报告与一致性（Domain-based Message Authentication, Reporting, and Conformance，DMARC）机制进行多维对齐判定）。内容与信誉判定仍须依赖发信域名的历史信誉评估（Reputation System）与反垃圾安全引擎综合决策。</li>
 </ul>
+<p>在部署或轮换 DKIM 密钥后，可通过配套的 <a href="https://mailtools.saromchars.tech/zh/dkim-checker/">DKIM 查询与公钥校验工具</a> 按 <code>selector</code> 核验线上 TXT 记录语法、密钥类型及 RSA 公钥位数。</p>
 <hr>
 <h2 id="参考文献">参考文献</h2>
 <ul>

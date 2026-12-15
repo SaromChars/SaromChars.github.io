@@ -230,6 +230,7 @@
 
 <table><thead><tr><th align="left">结果代码（<code>result-type</code>）</th><th align="left">故障性质</th><th align="left">典型排查方向（教学示意）</th></tr></thead><tbody><tr><td align="left"><code>starttls-not-supported</code></td><td align="left">协商失败</td><td align="left">目标 MX 服务未正确响应 STARTTLS，或明文应答被中间网络设备阻断剥除。</td></tr><tr><td align="left"><code>certificate-host-mismatch</code></td><td align="left">身份不符</td><td align="left">MX 服务器呈现的证书中，SAN 内没有能按规定匹配该 MX 主机名的 DNS-ID。</td></tr><tr><td align="left"><code>certificate-expired</code></td><td align="left">证书失效</td><td align="left">接收端 MX 的 TLS 证书已过有效期，需检查证书自动更新机制。</td></tr><tr><td align="left"><code>sts-policy-fetch-error</code></td><td align="left">策略拉取受阻</td><td align="left">发送方无法通过 HTTPS 获取策略文件，需排查策略主机的 Web 服务状态或网络阻断。</td></tr></tbody></table></div>
 <p>在分析报告时需要注意，聚合报告并非实时告警通道，其成功计数仅表明传输会话建立了符合策略的 TLS 连接，不能直接等同于邮件最终送达用户收件箱。同时，偶发的网络抖动与边缘节点维护也可能造成失败，其中部分暂态错误规范并不要求报告，其实际覆盖取决于发送方的实现策略，排查时应结合 IP 分布与错误代码综合研判，不能单凭数字波动推断存在主动攻击。</p>
+<p>在发布或变更策略文件与 DNS 记录后，可使用配套的 <a href="https://mailtools.saromchars.tech/zh/mta-sts-checker/">MTA-STS 与 TLS-RPT 检查与生成器</a> 一并核对 <code>_mta-sts</code> TXT、<code>/.well-known/mta-sts.txt</code> 与 <code>_smtp._tls</code> 记录。</p>
 <hr>
 <h2 id="参考资料">参考资料</h2>
 <ul style="list-style: none; padding-left: 0;">

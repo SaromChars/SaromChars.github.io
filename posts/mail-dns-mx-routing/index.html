@@ -274,6 +274,7 @@
 <li>若 DNS 解析器已对 IP 列表按偏好排序，发送端 MTA 必须按照解析器给出的顺序依次尝试连接。</li>
 <li>RFC 5321 第 5.1 节建议客户端在遇到多个候选地址时，<strong>应至少尝试两个不同地址</strong>；同时系统也可配置替代地址的尝试数量上限，特定安装也可以根据网络环境限制或禁用对替代地址的使用。这在网络瞬时故障与避免无谓资源消耗之间提供了可配置的平衡。</li>
 </ul>
+<p>配置完域名的 MX 路由后，可继续使用配套的 <a href="https://mailtools.saromchars.tech/zh/mta-sts-checker/">MTA-STS 与 TLS-RPT 检查器</a> 核验 MX 与传输层加密策略的一致性，并用 <a href="https://mailtools.saromchars.tech/zh/spf-checker/">SPF 检查器</a> 确认发信授权记录。</p>
 <hr>
 <h2 id="参考文献">参考文献</h2>
 <ul>

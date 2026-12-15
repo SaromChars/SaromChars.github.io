@@ -312,6 +312,7 @@
 <li><strong>报文头膨胀</strong>：每个中继跳步增加三个较长的文本头部，多跳转发会使邮件头部显著增大，可能触及部分老旧系统对头部总长度的解析上限；</li>
 <li><strong>DNS 查询负载</strong>：验证一条包含 N 个 ARC Set 的链条时，在不计 DNS 重定向（如 CNAME）的情况下理论上可能引入最多 2 * N 次 DNS 记录查询。不过在实际运行中，本地 DNS 缓存、遇到验证失败即终止算法的短路机制，以及攻击者伪造他人合法签名的难度，会在一定程度上限制无效查询的放大。</li>
 </ul>
+<p>排查转发链路中的 <code>Received</code> 跳步及 <code>SPF</code>、<code>DKIM</code>、<code>DMARC</code>、<code>ARC</code> 多源认证头时，可借助本地解析的 <a href="https://mailtools.saromchars.tech/zh/email-header-analyzer/">Email Header 邮件头解析器</a> 逐跳对照。</p>
 <hr>
 <h2 id="参考文献">参考文献</h2>
 <ul>

@@ -352,6 +352,7 @@
 <li><strong>换行符规范化（CRLF）</strong>：RFC 5322 规定报文行以 CRLF 结束。在采用单纯换行符 LF（<code>\n</code>）的操作系统中，发信模块在将数据交给传输层之前，应完成换行符的规范化转换，避免因网关兼容性差异引起解析异常。</li>
 <li><strong>头部非 ASCII 字符约束</strong>：在本文讨论的 RFC 5322 基础格式中，邮件头字段仅允许 US-ASCII 字符，不能直接填入未经转义的原始多字节字符。邮件头部的国际化与字符编码扩展遵循专门的头部扩展规范。</li>
 </ol>
+<p>日常排查邮件投递路径、每跳延迟与 <code>Authentication-Results</code> 认证摘要时，可使用纯浏览器本地运行的 <a href="https://mailtools.saromchars.tech/zh/email-header-analyzer/">Email Header 邮件头解析器</a>（解析在本地完成，不上传原始邮件头）。</p>
 <hr>
 <h2 id="参考来源">参考来源</h2>
 <ul>

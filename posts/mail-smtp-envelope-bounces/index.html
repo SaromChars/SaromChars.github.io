@@ -251,6 +251,7 @@
 </li>
 <li><strong>终止循环规则</strong>：任何 SMTP 节点在处理一封带有空反向路径（<code>MAIL FROM:&#x3C;></code>）的邮件时，如果该邮件在传输或投递中再次遭遇失败，<strong>严禁再次生成任何投递失败通知</strong>。该事件只能在系统本地进行记录、告警或交由管理员处理，从而在协议规则上彻底切断了退信递归循环的链条。</li>
 </ul>
+<p>在排查因发信授权或认证失败引起的 5xx 退信时，可先用 <a href="https://mailtools.saromchars.tech/zh/spf-checker/">SPF 检查与生成器</a> 核对信封域授权，再通过 <a href="https://mailtools.saromchars.tech/zh/email-header-analyzer/">Email Header 邮件头解析器</a> 还原退信前的跳转与认证结果。</p>
 <hr>
 <h2 id="参考资料">参考资料</h2>
 <ul>
